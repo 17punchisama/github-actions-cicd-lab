@@ -1,5 +1,5 @@
 ---
-# This is how a comment is added to a YAML file; please read carefully.
+# This is how a comment is added to a YAML file; please read them carefully.
 name: Basic CI/CD Pipeline
 
 # Trigger this workflow on every push and allow manual runs from the Actions tab
@@ -10,27 +10,27 @@ on:
 # Dictionary of jobs that make up the pipeline
 jobs:
   job1:
-    runs-on: ubuntu-latest        # Linux runner VM hosted by GitHub
-    steps:                        # Lisr of steps inside job1
+    runs-on: ubuntu-latest            # Linux runner VM hosted by GitHub
+    steps:                            # List of steps inside job1
       - name: Build step
-        run: echo "This is a buid step."
+        run: echo "This is a build step."   # Can be any shell command
 
   job2:
-    needs: job1                   # Wait for job1 to succeed before starting
+    needs: job1                       # Wait for job1 to succeed before starting
     runs-on: ubuntu-latest
     steps:
       - name: Test step
-      run: |                      # Multi-line shell script block
-        echo "This is a test step."
-        exit 1                    # Non-zero exit code fails this job
+        run: |                        # Multi-line shell script block
+          echo "This is a test step."
+          exit 1                      # Non-zero exit code fails this job
 
   job3:
-    needs: job2                   # Depends on job2 (integration stage)
+    needs: job2                       # Depends on job2 (integration stage)
     runs-on: ubuntu-latest
-    steps:                        
+    steps:
       - name: Integration step
         run: echo "This is an integration step."
-  
+
   job4:
     needs: job3                       # Depends on job3 (prod stage)
     runs-on: ubuntu-latest
